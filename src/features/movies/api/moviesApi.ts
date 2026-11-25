@@ -1,5 +1,7 @@
 import {baseApi} from "@/app/baseApi";
 import type {CardResponse, GetMoviesArgs, MovieDetails, MovieResponse} from "@/features/movies/api/moviesApi.type";
+import {withZodCatch} from "@/common/utils";
+import {CardResponseSchema, MovieDetailsSchema, MovieResponseSchema} from "@/features/movies/model/schema";
 
 export const moviesApi = baseApi.injectEndpoints({
     endpoints: (build) => ({
@@ -8,6 +10,7 @@ export const moviesApi = baseApi.injectEndpoints({
                 url: `movie/${category}`,
                 params: { page }
             }),
+            ...withZodCatch(MovieResponseSchema),
             providesTags: ['Movies']
         }),
 
@@ -16,6 +19,7 @@ export const moviesApi = baseApi.injectEndpoints({
                 url: `search/movie`,
                 params
             }),
+            ...withZodCatch(MovieResponseSchema),
             providesTags: ['Movies']
         }),
 
@@ -23,6 +27,7 @@ export const moviesApi = baseApi.injectEndpoints({
             query: (movieId) => ({
                 url: `movie/${movieId}`,
             }),
+            ...withZodCatch(MovieDetailsSchema),
             providesTags: ['Movies']
         }),
 
@@ -30,6 +35,7 @@ export const moviesApi = baseApi.injectEndpoints({
             query: (movieId) => ({
                 url: `movie/${movieId}/credits`,
             }),
+            ...withZodCatch(CardResponseSchema),
             providesTags: ['Movies']
         }),
 
@@ -37,6 +43,7 @@ export const moviesApi = baseApi.injectEndpoints({
             query: (movieId) => ({
                 url: `movie/${movieId}/similar`,
             }),
+            ...withZodCatch(MovieResponseSchema),
             providesTags: ['Movies']
         }),
     })
