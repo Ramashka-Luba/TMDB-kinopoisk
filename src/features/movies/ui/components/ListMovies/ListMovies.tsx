@@ -31,7 +31,6 @@ export const ListMovies = ({data = [], currentPage, onChangePage, totalPages = 1
                 setCurrentPage={onChangePage}
                 pagesCount={Math.min(totalPages, 500)}
             />
-
         </>
     );
 };

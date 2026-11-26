@@ -22,8 +22,6 @@
     }
 }
 
-
-
 .image {
     object-fit: cover;
     width: 100%;
@@ -52,6 +50,11 @@
     &:hover {
         background-color: var(--color-blue-600);
     }
+}
+
+.activeBtn {
+    opacity: 1;
+    color: red;
 }
 
 .icon {

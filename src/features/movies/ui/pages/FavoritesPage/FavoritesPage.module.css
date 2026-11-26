@@ -1,0 +1,12 @@
+.container {
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+}
+
+.text {
+    margin-top: 15px;
+    font-size: 26px;
+    color: var(--color-gray-600);
+}

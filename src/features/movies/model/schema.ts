@@ -35,12 +35,7 @@ export const GetMoviesArgsSchema = z.object({
     year: z.string().optional(),
 });
 
-export const CategoryTypeSchema = z.enum([
-    'popular',
-    'now_playing',
-    'top_rated',
-    'upcoming',
-]);
+export const CategoryTypeSchema = z.literal(['popular', 'now_playing', 'top_rated', 'upcoming',]);
 
 // For Movie By Id
 export const GenreSchema = z.object({

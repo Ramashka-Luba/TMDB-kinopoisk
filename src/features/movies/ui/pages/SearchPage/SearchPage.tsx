@@ -13,6 +13,7 @@ export const SearchPage = () => {
 
     return (
         <section>
+            <h2>Search Results</h2>
             <SearchForm setSearchQuery={setSearchQuery}/>
 
             {!searchQuery && <div className={s.text}>Enter a movie title to start searching.</div>}
