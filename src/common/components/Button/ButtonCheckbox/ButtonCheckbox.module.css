@@ -1,0 +1,28 @@
+.btnCheckbox {
+    display: none;
+}
+
+.btnLabel {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    background-color: var(--color-control-background);
+    color: var(--color-control-text);
+    border: 1px solid var(--color-control-border);
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+
+    &:hover {
+        background-color: var(--color-gray-300);
+    }
+}
+
+.btnCheckbox:checked + .btnLabel {
+    background-color: var(--color-blue-600);
+    border-color: var(--color-blue-600);
+    color: var(--color-white);
+}
+
+

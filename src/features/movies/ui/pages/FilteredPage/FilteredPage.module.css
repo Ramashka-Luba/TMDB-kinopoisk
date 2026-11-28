@@ -1,0 +1,54 @@
+.container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 24px;
+    padding-block: 24px;
+}
+
+.filters {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    height: fit-content;
+    padding: 24px;
+    background-color: var(--color-gray-100);
+    border-radius: 12px;
+}
+
+.filtersTitle {
+    margin: 0;
+}
+
+.sortControls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: var(--color-control-text);
+    justify-content: space-between;
+}
+
+.sortSelect {
+    flex: 1;
+    min-width: 150px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--color-control-border);
+    font-size: 14px;
+    background-color: var(--color-control-background);
+    color: var(--color-control-text);
+}
+
+.ratingControls {}
+
+.genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+}

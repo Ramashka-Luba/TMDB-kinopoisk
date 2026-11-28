@@ -8,10 +8,11 @@ type Props = {
     onClick?: () => void,
     //link
     buttonType?: 'link',
+    classType?: boolean
     to?: string
 }
 
-export const Button = ({title, type, disabled, onClick, buttonType, to}: Props) => {
+export const Button = ({title, type, disabled, onClick, buttonType, to, classType}: Props) => {
     const onClickHandler =()=> {
         onClick?.()
     }
@@ -25,7 +26,7 @@ export const Button = ({title, type, disabled, onClick, buttonType, to}: Props) 
             <button
                 disabled={disabled}
                 type={type}
-                className={s.button}
+                className={`${s.button} ${classType ? s.buttonLight : ''}`}
                 onClick={onClickHandler}
             >
                 {title}

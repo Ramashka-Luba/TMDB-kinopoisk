@@ -22,6 +22,39 @@ export type PersonBase = z.infer<typeof PersonBaseSchema>;
 export type CastMember = z.infer<typeof CastMemberSchema>;
 export type CrewMember = z.infer<typeof CrewMemberSchema>;
 
+// Discover
+export type DiscoverParams = {
+    sort_by?: SortBy;
+    "vote_average.gte"?: number;
+    "vote_average.lte"?: number;
+    with_genres?: string;
+    page?: number;
+};
+
+export type SortBy =
+    | "popularity.asc"
+    | "popularity.desc"
+    | "vote_average.asc"
+    | "vote_average.desc"
+    | "primary_release_date.asc"
+    | "primary_release_date.desc"
+    | "original_title.desc"
+    | "original_title.asc";
+
+export type GenresResponse = {
+    genres: Genre[];
+};
+
+
+// export type DiscoverParams = {
+//     sort_by?: SortBy;
+//     "vote_average.gte"?: number;
+//     "vote_average.lte"?: number;
+//     with_genres?: string;
+//     page?: number;
+// };
+
+
 // // for movie By Category
 // export type MovieResponse = {
 //     page: number;
@@ -136,3 +169,6 @@ export type CrewMember = z.infer<typeof CrewMemberSchema>;
 //     department: string;
 //     job: string;
 // }
+
+
+

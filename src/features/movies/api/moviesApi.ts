@@ -1,5 +1,10 @@
 import {baseApi} from "@/app/baseApi";
-import type {CardResponse, GetMoviesArgs, MovieDetails, MovieResponse} from "@/features/movies/api/moviesApi.type";
+import type {
+    CardResponse, DiscoverParams, GenresResponse,
+    GetMoviesArgs,
+    MovieDetails,
+    MovieResponse
+} from "@/features/movies/api/moviesApi.type";
 import {withZodCatch} from "@/common/utils";
 import {CardResponseSchema, MovieDetailsSchema, MovieResponseSchema} from "@/features/movies/model/schema";
 
@@ -16,7 +21,7 @@ export const moviesApi = baseApi.injectEndpoints({
 
         searchMovies: build.query<MovieResponse, GetMoviesArgs>({
             query: (params) => ({
-                url: `search/movie`,
+                url: 'search/movie',
                 params
             }),
             ...withZodCatch(MovieResponseSchema),
@@ -46,6 +51,21 @@ export const moviesApi = baseApi.injectEndpoints({
             ...withZodCatch(MovieResponseSchema),
             providesTags: ['Movies']
         }),
+
+        discoverMovies: build.query<MovieResponse, DiscoverParams>({
+            query: (params) => ({
+                url: 'discover/movie',
+                params
+            }),
+            providesTags: ['Movies']
+        }),
+
+        getMovieByGenre: build.query<GenresResponse, void>({
+            query: () => ({
+                url: 'genre/movie/list',
+            }),
+            providesTags: ['Movies']
+        }),
     })
 })
 
@@ -54,6 +74,8 @@ export const {
     useSearchMoviesQuery,
     useGetMovieByIdQuery,
     useGetMovieCreditsByIdQuery,
-    useGetSimilarMovieQuery
+    useGetSimilarMovieQuery,
+    useDiscoverMoviesQuery,
+    useGetMovieByGenreQuery
 } = moviesApi
 

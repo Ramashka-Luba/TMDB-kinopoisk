@@ -11,4 +11,15 @@
     }
 }
 
+.buttonLight {
+    background-color: var(--color-control-background);
+    border: 1px solid var(--color-control-border);
+    color: var(--color-control-text);
+    transition: background-color 0.15s;
+
+    &:hover {
+        background-color: var(--color-gray-400);
+    }
+}
+
 

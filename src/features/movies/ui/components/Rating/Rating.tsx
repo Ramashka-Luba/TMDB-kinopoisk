@@ -5,13 +5,15 @@ type Props = {
 }
 
 const getRatingClass = (rating: number) => {
+    if (!rating) return s.negative;
     if (rating < 5) return s.negative
     if (rating < 7) return s.neutral
     return s.positive
 }
 
 export const Rating = ({rating}: Props) => {
-    const value = rating.toFixed(1);
+    const value = rating?.toFixed(1) ?? "0.0";
+
     const modifierRating = getRatingClass(rating)
 
     return (

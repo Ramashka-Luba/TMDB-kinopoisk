@@ -7,19 +7,19 @@
 
 .pageButton {
     padding: 4px 10px;
-    background: white;
-    border: 1px solid #aaa;
+    background: var(--color-gray-150);
+    border: 1px solid var(--color-gray-400);
     border-radius: 4px;
     cursor: pointer;
 }
 
 .pageButtonActive {
-    background: #ececec;
+    background: var(--color-gray-300);
     cursor: default;
 }
 
 .ellipsis {
     padding: 4px 10px;
-    color: #888;
+    color: var(--color-gray-600);
     user-select: none;
 }

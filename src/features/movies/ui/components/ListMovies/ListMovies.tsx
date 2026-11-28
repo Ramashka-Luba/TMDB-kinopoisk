@@ -13,7 +13,7 @@ type Props = {
 export const ListMovies = ({data = [], currentPage, onChangePage, totalPages = 1}: Props) => {
 
     return (
-        <>
+        <div>
             <div className={s.container}>
                 {data.map(item => (
                     <ItemMovies
@@ -31,6 +31,6 @@ export const ListMovies = ({data = [], currentPage, onChangePage, totalPages = 1
                 setCurrentPage={onChangePage}
                 pagesCount={Math.min(totalPages, 500)}
             />
-        </>
+        </div>
     );
 };
