@@ -114,3 +114,27 @@ export const CardResponseSchema = z.object({
     cast: z.array(CastMemberSchema),
     crew: z.array(CrewMemberSchema),
 });
+
+// for Discover
+export const SortBySchema = z.literal([
+    "popularity.asc",
+    "popularity.desc",
+    "vote_average.asc",
+    "vote_average.desc",
+    "primary_release_date.asc",
+    "primary_release_date.desc",
+    "original_title.desc",
+    "original_title.asc"
+])
+
+export const DiscoverParamsSchema = z.object({
+    sort_by: z.string().optional(),
+    "vote_average.gte": z.number().optional(),
+    "vote_average.lte": z.number().optional(),
+    with_genres: z.string().optional(),
+    page: z.number().optional(),
+})
+
+export const GenresResponseSchema = z.object({
+    genres: z.array(GenreSchema),
+})

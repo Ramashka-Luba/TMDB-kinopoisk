@@ -1,0 +1,19 @@
+.container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: var(--color-control-text);
+    justify-content: space-between;
+}
+
+.select {
+    flex: 1;
+    min-width: 150px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--color-control-border);
+    font-size: 14px;
+    background-color: var(--color-control-background);
+    color: var(--color-control-text);
+}

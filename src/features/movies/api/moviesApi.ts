@@ -6,7 +6,12 @@ import type {
     MovieResponse
 } from "@/features/movies/api/moviesApi.type";
 import {withZodCatch} from "@/common/utils";
-import {CardResponseSchema, MovieDetailsSchema, MovieResponseSchema} from "@/features/movies/model/schema";
+import {
+    CardResponseSchema,
+    GenresResponseSchema,
+    MovieDetailsSchema,
+    MovieResponseSchema
+} from "@/features/movies/model/schema";
 
 export const moviesApi = baseApi.injectEndpoints({
     endpoints: (build) => ({
@@ -57,6 +62,7 @@ export const moviesApi = baseApi.injectEndpoints({
                 url: 'discover/movie',
                 params
             }),
+            ...withZodCatch(MovieResponseSchema),
             providesTags: ['Movies']
         }),
 
@@ -64,6 +70,7 @@ export const moviesApi = baseApi.injectEndpoints({
             query: () => ({
                 url: 'genre/movie/list',
             }),
+            ...withZodCatch(GenresResponseSchema),
             providesTags: ['Movies']
         }),
     })

@@ -1,3 +1,9 @@
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 .btnCheckbox {
     display: none;
 }

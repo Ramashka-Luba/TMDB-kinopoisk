@@ -1,10 +1,11 @@
 import * as z from "zod";
 import {
     CardResponseSchema, CastMemberSchema,
-    CategoryTypeSchema, CrewMemberSchema, GenreSchema,
+    CategoryTypeSchema, CrewMemberSchema, DiscoverParamsSchema, GenreSchema, GenresResponseSchema,
     GetMoviesArgsSchema, MovieCollectionSchema, MovieDetailsSchema,
     MovieItemSchema,
-    type MovieResponseSchema, PersonBaseSchema, ProductionCompanySchema, ProductionCountrySchema, SpokenLanguageSchema
+    type MovieResponseSchema, PersonBaseSchema, ProductionCompanySchema, ProductionCountrySchema,
+    SortBySchema, SpokenLanguageSchema
 } from "@/features/movies/model/schema";
 
 export type MovieResponse = z.infer<typeof MovieResponseSchema>;
@@ -21,31 +22,22 @@ export type CardResponse = z.infer<typeof CardResponseSchema>;
 export type PersonBase = z.infer<typeof PersonBaseSchema>;
 export type CastMember = z.infer<typeof CastMemberSchema>;
 export type CrewMember = z.infer<typeof CrewMemberSchema>;
+export type SortBy = z.infer<typeof SortBySchema>;
+export type DiscoverParams = z.infer<typeof DiscoverParamsSchema>;
+export type GenresResponse = z.infer<typeof GenresResponseSchema>;
+
 
 // Discover
-export type DiscoverParams = {
-    sort_by?: SortBy;
-    "vote_average.gte"?: number;
-    "vote_average.lte"?: number;
-    with_genres?: string;
-    page?: number;
-};
-
-export type SortBy =
-    | "popularity.asc"
-    | "popularity.desc"
-    | "vote_average.asc"
-    | "vote_average.desc"
-    | "primary_release_date.asc"
-    | "primary_release_date.desc"
-    | "original_title.desc"
-    | "original_title.asc";
-
-export type GenresResponse = {
-    genres: Genre[];
-};
-
-
+// export type SortBy =
+//     | "popularity.asc"
+//     | "popularity.desc"
+//     | "vote_average.asc"
+//     | "vote_average.desc"
+//     | "primary_release_date.asc"
+//     | "primary_release_date.desc"
+//     | "original_title.desc"
+//     | "original_title.asc";
+//
 // export type DiscoverParams = {
 //     sort_by?: SortBy;
 //     "vote_average.gte"?: number;
@@ -53,8 +45,11 @@ export type GenresResponse = {
 //     with_genres?: string;
 //     page?: number;
 // };
-
-
+//
+// export type GenresResponse = {
+//     genres: Genre[];
+// };
+//
 // // for movie By Category
 // export type MovieResponse = {
 //     page: number;
@@ -169,6 +164,3 @@ export type GenresResponse = {
 //     department: string;
 //     job: string;
 // }
-
-
-

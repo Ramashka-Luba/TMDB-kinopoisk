@@ -1,27 +1,36 @@
 import s from "./RatingSlider.module.css";
 import type {ChangeEvent} from "react";
+import {changeRatingAC} from "@/features/movies/api/filter-slise";
+import {useAppDispatch} from "@/common/hooks/useAppDispatch";
 
 type Props = {
     minVal: number;
     maxVal: number;
-    onChange: (min: number, max: number) => void;
+    pageChangeHandler: (page: number) => void;
 };
 
-export const RatingSlider = ({minVal, maxVal, onChange}: Props) => {
+export const RatingSlider = ({minVal, maxVal, pageChangeHandler}: Props) => {
+    const dispatch = useAppDispatch()
+
     const min = 0;
     const max = 10;
     const step = 0.1;
 
-    const handleMinChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const changeRating = (min: number, max: number) => {
+        dispatch(changeRatingAC({min, max}));
+        pageChangeHandler(1);
+    }
+
+    const MinChangeHandler = (e: ChangeEvent<HTMLInputElement>) => {
         // Не даем левому ползунку зайти правее правого
         const value = Math.min(Number(e.target.value), maxVal - step);
-        onChange(Number(value.toFixed(1)), maxVal);
+        changeRating(Number(value.toFixed(1)), maxVal);
     };
 
-    const handleMaxChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const MaxChangeHandler = (e: ChangeEvent<HTMLInputElement>) => {
         // Не даем правому ползунку зайти левее левого
         const value = Math.max(Number(e.target.value), minVal + step);
-        onChange(minVal, Number(value.toFixed(1)));
+        changeRating(minVal, Number(value.toFixed(1)));
     };
 
     // Вычисляем проценты для синей полоски между ползунками
@@ -56,7 +65,7 @@ export const RatingSlider = ({minVal, maxVal, onChange}: Props) => {
                     max={max}
                     step={step}
                     value={minVal}
-                    onChange={handleMinChange}
+                    onChange={MinChangeHandler}
                     className={`${s.thumb} ${s.thumbLeft}`}
                 />
 
@@ -67,7 +76,7 @@ export const RatingSlider = ({minVal, maxVal, onChange}: Props) => {
                     max={max}
                     step={step}
                     value={maxVal}
-                    onChange={handleMaxChange}
+                    onChange={MaxChangeHandler}
                     className={`${s.thumb} ${s.thumbRight}`}
                 />
             </div>
