@@ -1,5 +1,5 @@
 import s from './CardMovie.module.css'
-import {useParams} from "react-router";
+import {useNavigate, useParams} from "react-router";
 import {
     useGetMovieByIdQuery,
     useGetMovieCreditsByIdQuery,
@@ -8,10 +8,12 @@ import {
 import {Rating} from "@/features/movies/ui/components/Rating/Rating";
 import imageIcon from "../../../../../assets/imageIcon.svg"
 import {ItemMovies} from "@/features/movies/ui/components/ItemMovies/ItemMovies";
+import {Button} from "@/common/components/Button/Button";
 
 
 export const CardMovie = () => {
     const {id} = useParams<{ id: string }>()
+    const navigate = useNavigate()
     const movieId = Number(id)
 
     const {data: movie} = useGetMovieByIdQuery(movieId)
@@ -24,6 +26,14 @@ export const CardMovie = () => {
     const castItem = cast?.cast.slice(0,6)
     const similarItem = similarMovies?.results.slice(0,6)
 
+    const backHandler = () => {
+        if (window.history.length > 2) {
+            navigate(-1);
+        } else {
+            navigate('/');
+        }
+    };
+
     return (
         <section className={s.content}>
             <div className={s.info}>
@@ -31,7 +41,15 @@ export const CardMovie = () => {
                     <img src={posterSrc} alt="poster movie"/>
                 </div>
                 <div>
-                    <h2 className={s.title}>{movie?.title}</h2>
+                    <div className={s.heading}>
+                        <h2 className={s.title}>{movie?.title}</h2>
+                        <Button
+                            title={'Back'}
+                            onClick={backHandler}
+                            type={'button'}
+                            classType
+                        />
+                    </div>
                     <div className={s.meta}>
                         <span>Release year: {year}</span>
                         {movie?.vote_average && <Rating rating={movie?.vote_average}/>}
@@ -75,7 +93,6 @@ export const CardMovie = () => {
                             rating={movie?.vote_average}
                         />
                     ))}
-
                 </ul>
             </div>
         </section>

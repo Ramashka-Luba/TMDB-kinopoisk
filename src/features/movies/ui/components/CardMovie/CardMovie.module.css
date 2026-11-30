@@ -14,8 +14,16 @@
     background-color: var(--color-gray-200);
 }
 
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 12px;
+}
+
 .title {
-    margin-block: 0 12px;
+    margin-block: 0;
 }
 
 .meta {
