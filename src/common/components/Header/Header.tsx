@@ -8,8 +8,10 @@ import {Button} from "@/common/components/Button/Button";
 import {useAppDispatch} from "@/common/hooks/useAppDispatch";
 import {useAppSelector} from "@/common/hooks/useAppSelector";
 import {changeThemeModeAC, selectThemeMode} from "@/app/model/app-slise";
+import {useState} from "react";
 
 export const Header = () => {
+    const [isMenuOpen, setIsMenuOpen] = useState(false)
     const dispatch = useAppDispatch()
     const themeMode = useAppSelector(selectThemeMode)
 
@@ -17,15 +19,20 @@ export const Header = () => {
         dispatch(changeThemeModeAC({themeMode: themeMode === 'light' ? 'dark' : 'light'}))
     }
 
+    const toggleMenuHandler = () => setIsMenuOpen(prev => !prev)
+    const closeMenuHandler = () => setIsMenuOpen(false)
+
     return (
         <header className={s.header}>
             <div className={s.container}>
                 <NavLink to={Path.Main}>
                     <img className={s.logo} src={logo} alt="MTDB logo"/>
                 </NavLink>
-                <nav className={s.nav}>
+                <nav className={`${s.nav} ${isMenuOpen ? s.navOpen : ''}`}>
                     {NAVIGATION.map(item => (
-                        <ButtonNavLink key={item.to} to={item.to} title={item.label}/>
+                        <div key={item.to} onClick={closeMenuHandler}>
+                            <ButtonNavLink to={item.to} title={item.label}/>
+                        </div>
                     ))}
                 </nav>
 
@@ -35,6 +42,18 @@ export const Header = () => {
                     onClick={changeThemeModeHandler}
                     classType
                 />
+
+                <button
+                    type="button"
+                    className={`${s.burger} ${isMenuOpen ? s.burgerOpen : ''}`}
+                    onClick={toggleMenuHandler}
+                    aria-label="Toggle navigation menu"
+                    aria-expanded={isMenuOpen}
+                >
+                    <span />
+                    <span />
+                    <span />
+                </button>
             </div>
         </header>
     );

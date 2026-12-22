@@ -1,6 +1,13 @@
 .containerBtn {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 24px;
     margin-block: 40px 20px;
+}
+
+@media (max-width: 900px) {
+    .containerBtn {
+        gap: 15px;
+    }
 }

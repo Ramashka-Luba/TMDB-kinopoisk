@@ -10,3 +10,16 @@
     font-size: 26px;
     color: var(--color-gray-600);
 }
+
+@media (max-width: 900px) {
+    .container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .container > * {
+        flex: 0 0 150px;
+    }
+}
